@@ -1,0 +1,41 @@
+﻿@model List<SpazaShop.Models.Product>
+@{
+    ViewData["Title"] = "Cart";
+    var cart = (Dictionary<int, int>)ViewBag.Cart;
+}
+
+<h2>Your cart</h2>
+
+@if (!Model.Any())
+{
+    <p>Your cart is empty.</p>
+}
+
+@foreach (var p in Model)
+{
+    <div class="card p-3 mb-2 d-flex flex-row flex-wrap align-items-center gap-3">
+        <img src="@p.ImageUrl" alt="@p.Name" style="width:70px; height:70px; object-fit:contain;" />
+        <div class="flex-grow-1">
+            @p.Name
+            <div class="price">R @p.Price.ToString("0.00")</div>
+        </div>
+        <form asp-action="Update" method="post" class="d-flex gap-2">
+            <input type="hidden" name="id" value="@p.Id" />
+            <input type="number" name="quantity" value="@cart[p.Id]" min="0" max="@p.Stock" class="form-control" style="width:80px" />
+            <button class="btn btn-ink">Update</button>
+        </form>
+        <form asp-action="Update" method="post">
+            <input type="hidden" name="id" value="@p.Id" />
+            <input type="hidden" name="quantity" value="0" />
+            <button class="btn btn-outline-danger">Remove</button>
+        </form>
+    </div>
+}
+
+<h4 class="mt-3">Total: R @Model.Sum(p => p.Price * cart[p.Id]).ToString("0.00")</h4>
+
+<a class="btn btn-ink" asp-controller="Products" asp-action="Index">Continue shopping</a>
+@if (Model.Any())
+{
+    <a class="btn btn-orange" asp-controller="Checkout" asp-action="Index">Checkout</a>
+}

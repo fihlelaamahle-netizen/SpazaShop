@@ -1,0 +1,10 @@
+﻿@model List<KeyValuePair<string, string>>
+
+<h2>Pay with PayFast (test)</h2>
+<form action="https://sandbox.payfast.co.za/eng/process" method="post">
+    @foreach (var f in Model)
+    {
+        <input type="hidden" name="@f.Key" value="@f.Value" />
+    }
+    <button class="btn btn-orange">Continue to PayFast</button>
+</form>

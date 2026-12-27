@@ -1,0 +1,13 @@
+﻿@model SpazaShop.Models.CheckoutForm
+
+<h2>Checkout</h2>
+<form method="post" class="card p-4" style="max-width:500px">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <label asp-for="Name"></label>
+    <input asp-for="Name" class="form-control mb-2" />
+    <label asp-for="Phone"></label>
+    <input asp-for="Phone" class="form-control mb-2" />
+    <label asp-for="Address"></label>
+    <input asp-for="Address" class="form-control mb-3" />
+    <button class="btn btn-orange">Place order (pay on collection)</button>
+</form>

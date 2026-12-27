@@ -1,0 +1,122 @@
+:root {
+    --cream: #f6eedf;
+    --ink: #15120f;
+    --orange: #c0531a;
+}
+
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin-bottom: 60px;
+    background-color: var(--cream);
+    background-image: radial-gradient(rgba(192,83,26,.18) 1.5px, transparent 1.5px);
+    background-size: 22px 22px;
+    color: var(--ink);
+}
+
+a {
+    color: var(--orange);
+}
+
+.site-header {
+    background: var(--ink);
+    border-bottom: 4px solid var(--orange);
+}
+
+    .site-header .nav-link, .site-header .nav-link.text-dark {
+        color: #fff !important;
+    }
+
+.bg-light.border-bottom {
+    background: #fffaf0 !important;
+}
+
+.card {
+    background: #fff;
+    border-color: #e6d8bf;
+    border-radius: 14px;
+}
+
+.lift {
+    transition: transform .2s, box-shadow .2s;
+}
+
+    .lift:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 24px rgba(0,0,0,.15);
+    }
+
+.product-img {
+    height: 200px;
+    object-fit: contain;
+}
+
+.price {
+    color: var(--orange);
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+.hero {
+    height: 420px;
+    padding: 0 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    color: var(--cream);
+}
+
+.hero-shop {
+    align-items: flex-end;
+    padding-bottom: 30px;
+    background: linear-gradient(to top, rgba(21,18,15,.85), transparent 55%), url('/images/shop.jpg') center / cover;
+}
+
+.hero-ink {
+    background: radial-gradient(circle at 85% 50%, var(--orange) 0 160px, transparent 161px), linear-gradient(135deg, var(--ink), #3a2a1f);
+}
+
+.hero-orange {
+    background: radial-gradient(circle at 85% 50%, var(--ink) 0 160px, transparent 161px), linear-gradient(135deg, var(--orange), #e07a35);
+}
+
+.hero img {
+    height: 240px;
+    width: 200px;
+    object-fit: contain;
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 12px;
+    transform: rotate(4deg);
+}
+
+.carousel-control-prev, .carousel-control-next {
+    width: 6%;
+}
+
+@media (max-width: 600px) {
+    .hero img {
+        display: none;
+    }
+}
+
+.btn-orange, .btn-orange:hover {
+    background: var(--orange);
+    color: #fff;
+}
+
+.btn-ink, .btn-ink:hover {
+    background: var(--ink);
+    color: var(--cream);
+}

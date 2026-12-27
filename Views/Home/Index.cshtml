@@ -1,0 +1,58 @@
+﻿@model List<SpazaShop.Models.Product>
+@{
+    ViewData["Title"] = "Home";
+    var categories = (List<SpazaShop.Models.Category>)ViewBag.Categories;
+}
+
+<div id="hero" class="carousel slide mb-4" data-bs-ride="carousel" data-bs-interval="5000">
+    <div class="carousel-inner rounded-4 shadow">
+        <div class="carousel-item active">
+            <div class="hero hero-shop">
+                <div>
+                    <h1>Your neighbourhood spaza, online</h1>
+                    <a class="btn btn-orange" asp-controller="Products" asp-action="Index">Shop now</a>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="hero hero-orange">
+                <div>
+                    <h1>Fresh bread for your table</h1>
+                    <a class="btn btn-ink" asp-controller="Products" asp-action="Index" asp-route-categoryId="3">See bread</a>
+                </div>
+                <img src="/images/bread.jpg" alt="Bread" />
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="hero hero-ink">
+                <div>
+                    <h1>Stay refreshed this summer</h1>
+                    <a class="btn btn-orange" asp-controller="Products" asp-action="Index" asp-route-categoryId="2">See drinks</a>
+                </div>
+                <img src="/images/cola.jpg" alt="Cola" />
+            </div>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#hero" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#hero" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+
+@foreach (var c in categories)
+{
+    <div class="d-flex justify-content-between mt-4">
+        <h4>@c.Name</h4>
+        <a asp-controller="Products" asp-action="Index" asp-route-categoryId="@c.Id">View all</a>
+    </div>
+    <div class="row">
+        @foreach (var p in Model.Where(p => p.CategoryId == c.Id).Take(4))
+        {
+            <div class="col-6 col-md-3 mb-3">
+                <partial name="_ProductCard" model="p" />
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,15 @@
+﻿@model List<SpazaShop.Models.Order>
+
+<h2>All orders</h2>
+@foreach (var o in Model)
+{
+    <div class="card p-3 mb-2">
+        <strong>Order #@o.Id: @o.Name, @o.Phone</strong>
+        <div>@o.Address</div>
+        @foreach (var i in o.Items)
+        {
+            <div>@i.Quantity × @i.ProductName</div>
+        }
+        <div class="price">R @o.Total.ToString("0.00")</div>
+    </div>
+}

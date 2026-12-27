@@ -1,0 +1,19 @@
+﻿@model List<SpazaShop.Models.Order>
+
+<h2>My orders</h2>
+@foreach (var o in Model)
+{
+    <div class="card p-3 mb-2">
+        <strong>Order #@o.Id, @o.CreatedAt.ToString("d MMM yyyy HH:mm")</strong>
+        @foreach (var i in o.Items)
+        {
+            <div>@i.Quantity × @i.ProductName</div>
+        }
+        <div class="price">R @o.Total.ToString("0.00")</div>
+        @if (o.Status != "Paid")
+        {
+            <div>Awaiting payment</div>
+            <a class="btn btn-orange" style="max-width:160px" asp-controller="Payment" asp-action="Pay" asp-route-id="@o.Id">Pay now</a>
+        }
+    </div>
+}

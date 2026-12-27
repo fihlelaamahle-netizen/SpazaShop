@@ -1,0 +1,22 @@
+﻿@model SpazaShop.Models.Product
+@{
+    var categories = (List<SpazaShop.Models.Category>)ViewBag.Categories;
+}
+
+<h2>@(Model.Id == 0 ? "Add product" : "Edit product")</h2>
+<form asp-action="Edit" method="post" enctype="multipart/form-data" class="card p-4" style="max-width:500px">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input type="hidden" asp-for="Id" />
+    <label>Name</label>
+    <input asp-for="Name" class="form-control mb-2" />
+    <label>Price</label>
+    <input asp-for="Price" type="number" step="0.01" class="form-control mb-2" />
+    <label>Stock</label>
+    <input asp-for="Stock" class="form-control mb-2" />
+    <label>Category</label>
+    <select asp-for="CategoryId" class="form-select mb-2"
+            asp-items="@(new SelectList(categories, "Id", "Name"))"></select>
+    <label>Picture</label>
+    <input type="file" name="picture" accept=".jpg,.jpeg,.png,.webp" class="form-control mb-3" />
+    <button class="btn btn-orange">Save</button>
+</form>

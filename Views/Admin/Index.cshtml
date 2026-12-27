@@ -1,0 +1,24 @@
+﻿@model List<SpazaShop.Models.Product>
+
+<h2>Manage products</h2>
+<a class="btn btn-orange mb-3" asp-action="Edit">Add product</a>
+<a class="btn btn-ink mb-3" asp-action="Orders">All orders</a>
+
+<table class="table bg-white align-middle">
+    <tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr>
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.Name</td>
+            <td>@p.Category?.Name</td>
+            <td>R @p.Price.ToString("0.00")</td>
+            <td>@p.Stock</td>
+            <td class="d-flex gap-2">
+                <a class="btn btn-sm btn-ink" asp-action="Edit" asp-route-id="@p.Id">Edit</a>
+                <form asp-action="Delete" asp-route-id="@p.Id" method="post" onsubmit="return confirm('Delete this product?')">
+                    <button class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>

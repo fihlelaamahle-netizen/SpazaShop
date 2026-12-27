@@ -1,0 +1,26 @@
+﻿@model SpazaShop.Models.Product
+
+<div class="card lift p-3 h-100">
+    <img src="@Model.ImageUrl" alt="@Model.Name" class="product-img mb-2" />
+    <a asp-controller="Products" asp-action="Details" asp-route-id="@Model.Id"
+       class="stretched-link text-dark text-decoration-none">@Model.Name</a>
+    <div class="price mt-auto">R @Model.Price.ToString("0.00")</div>
+
+    @if (Model.Stock == 0)
+    {
+        <span class="badge bg-danger">Out of stock</span>
+    }
+    else if (Model.Stock <= 5)
+    {
+        <span class="badge bg-warning text-dark">Only @Model.Stock left</span>
+    }
+    else
+    {
+        <span class="badge bg-success">In stock</span>
+    }
+
+    <form asp-controller="Cart" asp-action="Add" method="post" class="mt-2 position-relative" style="z-index:2">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button class="btn btn-orange w-100" disabled="@(Model.Stock == 0)">Add to cart</button>
+    </form>
+</div>
